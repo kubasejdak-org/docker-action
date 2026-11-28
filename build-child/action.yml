@@ -37,11 +37,13 @@ runs:
     - uses: actions/download-artifact@v8
       with:
         name: ${{ inputs.parentArtifact }}
+
     - name: docker load
       shell: bash
       run: |
         docker load -i ${{ inputs.parentArtifact }}
         rm ${{ inputs.parentArtifact }}
+
     - name: docker build
       uses: kubasejdak-org/docker-action/build@main
       with:
@@ -52,13 +54,16 @@ runs:
         workdir: ${{ inputs.workdir }}
         dockerfile: ${{ inputs.dockerfile }}
         extraBuildArgs: ${{ inputs.extraBuildArgs }}
+
     - name: docker save
       shell: bash
       run: docker save -o ${{ inputs.image }}-${{ inputs.tag }} ${{ inputs.repository }}/${{ inputs.image }}:${{ inputs.tag }}
+
     - uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.image }}-${{ inputs.tag }}
         path: ${{ inputs.image }}-${{ inputs.tag }}
+
     - name: cleanup
       shell: bash
       run: rm ${{ inputs.image }}-${{ inputs.tag }}

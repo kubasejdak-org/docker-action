@@ -45,11 +45,13 @@ runs:
         echo "    dockerfile       : ${{ inputs.dockerfile }}"
         echo "    extra build args : ${{ inputs.extraBuildArgs }}"
         echo "    binfmt version   : ${{ inputs.binfmtVersion }}"
+
     - name: install buildx platform
       shell: bash
       run: |
         docker run --privileged --rm tonistiigi/binfmt:${{ inputs.binfmtVersion }} --uninstall ${{ inputs.platform }}
         docker run --privileged --rm tonistiigi/binfmt:${{ inputs.binfmtVersion }} --install ${{ inputs.platform }}
+
     - name: docker build
       shell: bash
       run: |
