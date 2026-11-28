@@ -31,7 +31,7 @@ runs:
         docker load -i ${{ inputs.image }}-${{ inputs.tag }}
         rm ${{ inputs.image }}-${{ inputs.tag }}
     - name: docker login
-      uses: docker/login-action@v3
+      uses: docker/login-action@v4
       with:
         username: ${{ inputs.username }}
         password: ${{ inputs.password }}
