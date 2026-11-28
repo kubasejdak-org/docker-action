@@ -25,16 +25,19 @@ runs:
     - uses: actions/download-artifact@v8
       with:
         name: ${{ inputs.image }}-${{ inputs.tag }}
+
     - name: docker load
       shell: bash
       run: |
         docker load -i ${{ inputs.image }}-${{ inputs.tag }}
         rm ${{ inputs.image }}-${{ inputs.tag }}
+
     - name: docker login
       uses: docker/login-action@v4
       with:
         username: ${{ inputs.username }}
         password: ${{ inputs.password }}
+
     - name: docker push
       shell: bash
       run: docker push ${{ inputs.repository }}/${{ inputs.image }}:${{ inputs.tag }}
